@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: ISC
+# fogos build lock (fixed inputs)
+#
+# Only for Moto G34 5G (fogos) LineageOS 24.0 24.0-20261219 nightly.
+# All SHA-256 / commit values are fixed checksums; the scripts verify them before building.
+# This file only stores official upstream URLs, pinned versions/commits/SHA-256; download mirrors are configured centrally in mirrors.conf.
+
+# ---- Target OTA ----
+FOGOS_LINEAGE_VERSION="24.0-20261219-NIGHTLY-fogos"
+FOGOS_OTA_FILE="lineage-24.0-20261219-nightly-fogos-signed.zip"
+FOGOS_OTA_RELOCK_FILE="lineage-24.0-20261219-nightly-fogos-relock.zip"
+# LineageOS official release root; used when no mirror is enabled in mirrors.conf.
+FOGOS_LINEAGEOS_UPSTREAM="https://mirrorbits.lineageos.org/full"
+# Path relative to the LineageOS release root (official or mirror /full directory).
+FOGOS_OTA_UPSTREAM_PATH="fogos/20261219/${FOGOS_OTA_FILE}"
+FOGOS_OTA_SHA256="60998f3c82ebd507d75e0e608d28296478232a7f3a8f9e0ae52a2dcda0590305"
+# Stock boot.img inside payload.bin (verified after extraction)
+FOGOS_STOCK_BOOT_SHA256="0345fa69ba702fa3f6be9a14858d2688fa36d256edcdddf97c542218235102d5"
+
+# ---- Kernel source ----
+# Official repository: https://github.com/LineageOS/android_kernel_motorola_sm6375.git
+FOGOS_KERNEL_UPSTREAM="https://github.com/LineageOS/android_kernel_motorola_sm6375.git"
+FOGOS_KERNEL_COMMIT="d38029118fc8af277fd95b6ad0b3c98609fc85e0"
+# Source archive of the pinned commit: downloaded via a GitHub mirror and extracted after
+# SHA-256 verification, avoiding long git fetch enumeration/transfer.
+FOGOS_KERNEL_ARCHIVE_FILE="android_kernel_motorola_sm6375-${FOGOS_KERNEL_COMMIT}.tar.gz"
+FOGOS_KERNEL_ARCHIVE_UPSTREAM="https://github.com/LineageOS/android_kernel_motorola_sm6375/archive/${FOGOS_KERNEL_COMMIT}.tar.gz"
+FOGOS_KERNEL_ARCHIVE_SHA256="f2bdbb0f39abd6c3f431dcb0cfb2c0116174bd0415ddd8cb6996d52f126a1363"
+# LineageOS 24.0 nightlies use the commit's 12-hex short hash as vermagic suffix.
+FOGOS_KERNEL_VERMAGIC="5.4.302-moto-gd38029118fc8"
+
+# ---- SukiSU-Nova ----
+# Official repository: https://github.com/SukiSU-Nova/SukiSU-Nova.git
+FOGOS_KERNELSU_UPSTREAM="https://github.com/SukiSU-Nova/SukiSU-Nova.git"
+FOGOS_KERNELSU_BRANCH="builtin-new"
+FOGOS_KERNELSU_COMMIT="5a3ec4145059ed2c4f22c70a16a28a616e104c33"
+
+# ---- AOSP prebuilt clang ----
+# Official repository; mirror configured by FOGOS_CLANG_MIRROR in mirrors.conf.
+FOGOS_CLANG_UPSTREAM="https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86"
+FOGOS_CLANG_COMMIT="4236f2d0c4caa033231f8233cad898f91bee2c6f"
+FOGOS_CLANG_DIR="clang-r596125"
+FOGOS_CLANG_VERSION="Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2"
+
+# ---- Ubuntu 24.04 build container base rootfs ----
+# From official Ubuntu; does not require Docker Hub. Mirror configured by FOGOS_UBUNTU_BASE_MIRROR in mirrors.conf.
+FOGOS_UBUNTU_BASE_FILE="ubuntu-base-24.04.5-base-amd64.tar.gz"
+FOGOS_UBUNTU_BASE_UPSTREAM_PATH="/ubuntu-base/releases/24.04/release/${FOGOS_UBUNTU_BASE_FILE}"
+FOGOS_UBUNTU_BASE_UPSTREAM="https://cdimage.ubuntu.com${FOGOS_UBUNTU_BASE_UPSTREAM_PATH}"
+FOGOS_UBUNTU_BASE_SHA256="e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86"
+
+# ---- boot packing tools ----
+# payload-dumper-go 2.1.0 (https://github.com/ssut/payload-dumper-go)
+FOGOS_PAYLOAD_DUMPER_FILE="payload-dumper-go.tar.gz"
+FOGOS_PAYLOAD_DUMPER_UPSTREAM="https://github.com/ssut/payload-dumper-go/releases/download/2.1.0/payload-dumper-go_2.1.0_linux_amd64.tar.gz"
+FOGOS_PAYLOAD_DUMPER_SHA256="bbbb53a71955c69272afdef7bc7e83a1bb1770f453d0c21dcaf61a3ba0463c11"
+FOGOS_PAYLOAD_DUMPER_BIN_SHA256="9e0a667a2e5f43fea8074bace4b3ad7aca2e109d28fee6007533110fb5af1a7b"
+
+# lib/x86_64/libmagiskboot.so from the Magisk v31.1 APK
+# (https://github.com/topjohnwu/Magisk/releases/tag/v31.1)
+FOGOS_MAGISK_APK_FILE="Magisk-v31.1.apk"
+FOGOS_MAGISK_APK_UPSTREAM="https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk"
+FOGOS_MAGISK_APK_SHA256="89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7"
+FOGOS_MAGISKBOOT_SHA256="d7e69a2891a5a1ee3151347403e6d0e21bb097864363d48d366bdfefd931b052"
+
+# ---- AVB/OTA re-signing tools ----
+# avbroot 3.41.1 (https://github.com/chenxiaolong/avbroot)
+FOGOS_AVBROOT_VERSION="3.41.1"
+FOGOS_AVBROOT_FILE="avbroot-3.41.1-x86_64-unknown-linux-gnu.zip"
+FOGOS_AVBROOT_UPSTREAM="https://github.com/chenxiaolong/avbroot/releases/download/v3.41.1/avbroot-3.41.1-x86_64-unknown-linux-gnu.zip"
+FOGOS_AVBROOT_ZIP_SHA256="caff9f4e0cf35a10d5df4672b2f62b406b4328846a32ea8126bf57a71e440bc4"
+FOGOS_AVBROOT_BIN_SHA256="21abf9eed5d7b3ed3f719223cd8ff38161719d0529888c4949550353217c635a"

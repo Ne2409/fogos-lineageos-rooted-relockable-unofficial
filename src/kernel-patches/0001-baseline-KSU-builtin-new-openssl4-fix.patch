@@ -1,0 +1,60 @@
+From 4af8968f151e9eeecda2ff3bbb5e953ebba4a5b8 Mon Sep 17 00:00:00 2001
+From: build <build@local>
+Date: Sun, 13 Dec 2026 19:34:22 +0800
+Subject: [PATCH 1/3] baseline: KSU builtin-new + openssl4 fix
+
+---
+ drivers/Kconfig        | 1 +
+ drivers/Makefile       | 2 ++
+ drivers/kernelsu       | 1 +
+ scripts/extract-cert.c | 5 +++++
+ 4 files changed, 9 insertions(+)
+ create mode 120000 drivers/kernelsu
+
+diff --git a/drivers/Kconfig b/drivers/Kconfig
+index adcc62cb7..2d644a6e8 100644
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -244,4 +244,5 @@ source "drivers/mmi_relay/Kconfig"
+ 
+ source "drivers/sensors/Kconfig"
+ 
++source "drivers/kernelsu/Kconfig"
+ endmenu
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 56f8bdc58..544781f99 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -194,3 +194,5 @@ obj-$(CONFIG_MMI_ANNOTATE)	+= mmi_annotate/
+ obj-$(CONFIG_MMI_INFO)		+= mmi_info/
+ obj-$(CONFIG_MMI_RELAY)		+= mmi_relay/
+ obj-$(CONFIG_SENSORS_CLASS)	+= sensors/
++
++obj-$(CONFIG_KSU) += kernelsu/
+diff --git a/drivers/kernelsu b/drivers/kernelsu
+new file mode 120000
+index 000000000..7853c1494
+--- /dev/null
++++ b/drivers/kernelsu
+@@ -0,0 +1 @@
++../../KernelSU/kernel
+\ No newline at end of file
+diff --git a/scripts/extract-cert.c b/scripts/extract-cert.c
+index 68f73787d..90ab6d644 100644
+--- a/scripts/extract-cert.c
++++ b/scripts/extract-cert.c
+@@ -21,6 +21,11 @@
+ #include <openssl/bio.h>
+ #include <openssl/pem.h>
+ #include <openssl/err.h>
++/* Ubuntu 26.10 / OpenSSL 4.0 removed the ENGINE API from libcrypto.
++ * The header keeps stub definitions when this macro is set, which is all we
++ * need: this build only extracts PEM certificates, never PKCS#11 tokens.
++ */
++#define OPENSSL_ENGINE_STUBS 1
+ #include <openssl/engine.h>
+ 
+ /*
+-- 
+2.55.0
+
