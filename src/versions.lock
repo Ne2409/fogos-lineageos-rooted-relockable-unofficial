@@ -1,33 +1,33 @@
 # SPDX-License-Identifier: ISC
 # fogos build lock (fixed inputs)
 #
-# Only for Moto G34 5G (fogos) LineageOS 24.0 24.0-20261219 nightly.
+# Only for Moto G34 5G (fogos) LineageOS 24.0 24.0-20261226 nightly.
 # All SHA-256 / commit values are fixed checksums; the scripts verify them before building.
 # This file only stores official upstream URLs, pinned versions/commits/SHA-256; download mirrors are configured centrally in mirrors.conf.
 
 # ---- Target OTA ----
-FOGOS_LINEAGE_VERSION="24.0-20261219-NIGHTLY-fogos"
-FOGOS_OTA_FILE="lineage-24.0-20261219-nightly-fogos-signed.zip"
-FOGOS_OTA_RELOCK_FILE="lineage-24.0-20261219-nightly-fogos-relock.zip"
+FOGOS_LINEAGE_VERSION="24.0-20261226-NIGHTLY-fogos"
+FOGOS_OTA_FILE="lineage-24.0-20261226-nightly-fogos-signed.zip"
+FOGOS_OTA_RELOCK_FILE="lineage-24.0-20261226-nightly-fogos-relock.zip"
 # LineageOS official release root; used when no mirror is enabled in mirrors.conf.
 FOGOS_LINEAGEOS_UPSTREAM="https://mirrorbits.lineageos.org/full"
 # Path relative to the LineageOS release root (official or mirror /full directory).
-FOGOS_OTA_UPSTREAM_PATH="fogos/20261219/${FOGOS_OTA_FILE}"
-FOGOS_OTA_SHA256="60998f3c82ebd507d75e0e608d28296478232a7f3a8f9e0ae52a2dcda0590305"
+FOGOS_OTA_UPSTREAM_PATH="fogos/20261226/${FOGOS_OTA_FILE}"
+FOGOS_OTA_SHA256="0603bf152b653109f4cf3ee5e2037e1b119f3678c6392e5eca3c7f7ac2959d40"
 # Stock boot.img inside payload.bin (verified after extraction)
-FOGOS_STOCK_BOOT_SHA256="0345fa69ba702fa3f6be9a14858d2688fa36d256edcdddf97c542218235102d5"
+FOGOS_STOCK_BOOT_SHA256="a59cd1c9107a9ec4256ebae2e10d62598d914541089e523122e4c1674c37030a"
 
 # ---- Kernel source ----
 # Official repository: https://github.com/LineageOS/android_kernel_motorola_sm6375.git
 FOGOS_KERNEL_UPSTREAM="https://github.com/LineageOS/android_kernel_motorola_sm6375.git"
-FOGOS_KERNEL_COMMIT="d38029118fc8af277fd95b6ad0b3c98609fc85e0"
+FOGOS_KERNEL_COMMIT="c95c72eabbb837b13ce2f4c7bb0b82f96c05eb10"
 # Source archive of the pinned commit: downloaded via a GitHub mirror and extracted after
 # SHA-256 verification, avoiding long git fetch enumeration/transfer.
 FOGOS_KERNEL_ARCHIVE_FILE="android_kernel_motorola_sm6375-${FOGOS_KERNEL_COMMIT}.tar.gz"
 FOGOS_KERNEL_ARCHIVE_UPSTREAM="https://github.com/LineageOS/android_kernel_motorola_sm6375/archive/${FOGOS_KERNEL_COMMIT}.tar.gz"
-FOGOS_KERNEL_ARCHIVE_SHA256="f2bdbb0f39abd6c3f431dcb0cfb2c0116174bd0415ddd8cb6996d52f126a1363"
+FOGOS_KERNEL_ARCHIVE_SHA256="aef8132cb2c400fdebdbbed3fd8e37e20f9e19b999c1973317c6c197ec039200"
 # LineageOS 24.0 nightlies use the commit's 12-hex short hash as vermagic suffix.
-FOGOS_KERNEL_VERMAGIC="5.4.302-moto-gd38029118fc8"
+FOGOS_KERNEL_VERMAGIC="5.4.302-moto-gc95c72eabbb8"
 
 # ---- SukiSU-Nova ----
 # Official repository: https://github.com/SukiSU-Nova/SukiSU-Nova.git

@@ -235,7 +235,7 @@ ensure_kernel() {
         local patch
         for patch in "$REL/src/kernel-patches/"*.patch; do
             [[ -f "$patch" ]] || { rm -rf "$tmp"; die "Missing kernel patches: $REL/src/kernel-patches"; }
-            if ! git -C "$tmp" apply --whitespace=nowarn "$patch"; then
+            if ! GIT_CEILING_DIRECTORIES="$SRC_ROOT" git -C "$tmp" apply --whitespace=nowarn "$patch"; then
                 rm -rf "$tmp"
                 die "Failed to apply kernel patch: $(basename "$patch")"
             fi
@@ -394,7 +394,7 @@ ensure_ota() {
     else
         OTA_PATH="$CACHE/$FOGOS_OTA_FILE"
         fetch_url "$FOGOS_OTA_URL" "$OTA_PATH" "$FOGOS_OTA_SHA256" \
-            "LineageOS 24.0 20261219 OTA"
+            "LineageOS 24.0 20261226 OTA"
     fi
 }
 

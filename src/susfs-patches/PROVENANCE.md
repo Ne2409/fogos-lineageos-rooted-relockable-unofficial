@@ -25,7 +25,8 @@ hook/selinux parts from the latest official diff ([M], see Appendix B.2/B.3 for 
 
 ## Kernel-side change replay
 
-The changes on the current baseline `d38029118fc8` are pinned in `release/src/kernel-patches/0001..0003`:
+The changes on the current baseline `c95c72eabbb8` are pinned in `release/src/kernel-patches/0001..0003`
+(originally exported as local commits on the 20261219 tree; the same fixed series applies cleanly to the 20261226 baseline):
 
 - `0001`: SukiSU `builtin-new` wiring + `OPENSSL_ENGINE_STUBS` compatibility (commit `4af8968f1`);
 - `0002`: SUSFS v2.4.0 non-GKI 5.4 port + SukiSU inline hooks (commit `9f6afc510`);

@@ -6,11 +6,11 @@ This project builds a kernel with SukiSU-Nova and SUSFS integrated for the speci
 | Item | Description |
 |---|---|
 | Target device | Motorola Moto G34 5G (codename `fogos`, SM6375) |
-| Target ROM | LineageOS 24.0 `24.0-20261219-NIGHTLY-fogos` |
-| Kernel release | `5.4.302-moto-gd38029118fc8` |
+| Target ROM | LineageOS 24.0 `24.0-20261226-NIGHTLY-fogos` |
+| Kernel release | `5.4.302-moto-gc95c72eabbb8` |
 | Root solution | SukiSU-Nova v3.0.0 (`builtin-new` @ `5a3ec414`) |
 | Hiding solution | SUSFS v2.4.0 (non-GKI 5.4 port, SUSFS inline hooks) |
-| Final artifact | `build/lineage-24.0-20261219-nightly-fogos-relock.zip` |
+| Final artifact | `build/lineage-24.0-20261226-nightly-fogos-relock.zip` |
 
 ## 1. Important Warnings
 
@@ -98,7 +98,7 @@ release/
     ├── out/                   # Kernel build output
     ├── boot-stock.img         # Stock boot extracted from the OTA
     ├── boot-ksu.img           # Boot with replaced kernel (intermediate)
-    └── lineage-24.0-20261219-nightly-fogos-relock.zip  # Final signed OTA
+    └── lineage-24.0-20261226-nightly-fogos-relock.zip  # Final signed OTA
 ```
 
 ### Pinned Inputs Summary
@@ -107,8 +107,8 @@ All pinned versions and checksums are defined in `src/versions.lock`. Key inputs
 
 | Component | Pinned value |
 |---|---|
-| LineageOS OTA | `24.0-20261219-NIGHTLY-fogos` full package |
-| Kernel source | LineageOS `android_kernel_motorola_sm6375` @ `d38029118fc8` |
+| LineageOS OTA | `24.0-20261226-NIGHTLY-fogos` full package |
+| Kernel source | LineageOS `android_kernel_motorola_sm6375` @ `c95c72eabbb8` |
 | SukiSU-Nova | `builtin-new` @ `5a3ec4145059ed2c4f22c70a16a28a616e104c33` |
 | SUSFS | v2.4.0 (non-GKI 5.4 port) |
 | Clang | AOSP prebuilt `clang-r596125` |
@@ -226,12 +226,12 @@ Expected outputs:
 - Kernel image: `build/out/arch/arm64/boot/Image`
 - Stock boot: `build/boot-stock.img`
 - Boot with replaced kernel: `build/boot-ksu.img` (intermediate)
-- Final signed OTA: `build/lineage-24.0-20261219-nightly-fogos-relock.zip`
+- Final signed OTA: `build/lineage-24.0-20261226-nightly-fogos-relock.zip`
 - Logs: `build/build.podman.log`, `build/boot.log`
 
 The build automatically verifies:
 
-- `kernelrelease` is `5.4.302-moto-gd38029118fc8`
+- `kernelrelease` is `5.4.302-moto-gc95c72eabbb8`
 - The build log contains `SUSFS_VERSION: v2.4.0` and `using SUSFS_INLINE_HOOK`
 - Only the kernel is replaced in the new boot; the ramdisk matches stock
 - The final OTA passes `relock.sh verify` and outputs `OK!`
@@ -241,7 +241,7 @@ The build automatically verifies:
 If you already have the exact matching official full OTA, specify `FOGOS_OTA_ZIP` to reuse it. Its SHA-256 is still verified:
 
 ```bash
-FOGOS_OTA_ZIP=/path/to/lineage-24.0-20261219-nightly-fogos-signed.zip \
+FOGOS_OTA_ZIP=/path/to/lineage-24.0-20261226-nightly-fogos-signed.zip \
   ./script/build.sh all
 ```
 
@@ -250,7 +250,7 @@ FOGOS_OTA_ZIP=/path/to/lineage-24.0-20261219-nightly-fogos-signed.zip \
 ```bash
 # Kernel release string
 cat build/out/include/config/kernel.release
-# Expected: 5.4.302-moto-gd38029118fc8
+# Expected: 5.4.302-moto-gc95c72eabbb8
 
 # SUSFS / SukiSU markers
 grep -E 'SUSFS_VERSION|using SUSFS_INLINE_HOOK|SukiSU-Nova version' \
@@ -258,7 +258,7 @@ grep -E 'SUSFS_VERSION|using SUSFS_INLINE_HOOK|SukiSU-Nova version' \
 
 # Verify the final signed OTA (the last line must be OK!)
 ./script/relock.sh verify \
-  build/lineage-24.0-20261219-nightly-fogos-relock.zip \
+  build/lineage-24.0-20261226-nightly-fogos-relock.zip \
   key
 ```
 
@@ -385,10 +385,10 @@ The `keys` command never overwrites existing keys; it exits if `avb.key` or `ota
 
 ```bash
 ./script/relock.sh patch \
-  build/cache/lineage-24.0-20261219-nightly-fogos-signed.zip \
+  build/cache/lineage-24.0-20261226-nightly-fogos-signed.zip \
   build/boot-ksu.img \
   ./key \
-  build/lineage-24.0-20261219-nightly-fogos-relock.zip
+  build/lineage-24.0-20261226-nightly-fogos-relock.zip
 ```
 
 `patch` refuses to overwrite an existing output file. `build.sh sign` writes to a temporary file first and atomically replaces the final artifact after verification succeeds.
@@ -397,7 +397,7 @@ The `keys` command never overwrites existing keys; it exits if `avb.key` or `ota
 
 ```bash
 ./script/relock.sh verify \
-  build/lineage-24.0-20261219-nightly-fogos-relock.zip \
+  build/lineage-24.0-20261226-nightly-fogos-relock.zip \
   ./key
 ```
 
@@ -407,7 +407,7 @@ Verification covers the whole-file signature, payload signature, partition hashe
 
 ```bash
 ./script/relock.sh extract \
-  build/lineage-24.0-20261219-nightly-fogos-relock.zip \
+  build/lineage-24.0-20261226-nightly-fogos-relock.zip \
   ./fastboot-images
 ```
 
@@ -437,7 +437,7 @@ Produces `boot.img`, `system.img`, `vbmeta.img`, `vbmeta_system.img`, `vendor_bo
 
 ```bash
 ./script/relock.sh extract \
-  build/lineage-24.0-20261219-nightly-fogos-relock.zip \
+  build/lineage-24.0-20261226-nightly-fogos-relock.zip \
   ./fastboot-images
 ```
 
@@ -456,7 +456,7 @@ Produces `boot.img`, `system.img`, `vbmeta.img`, `vbmeta_system.img`, `vendor_bo
 
    ```bash
    adb reboot sideload
-   adb sideload build/lineage-24.0-20261219-nightly-fogos-relock.zip
+   adb sideload build/lineage-24.0-20261226-nightly-fogos-relock.zip
    ```
 
 5. After confirming the system boots normally and touch, Wi-Fi, and other functions work, relock the bootloader (**this wipes data**):
